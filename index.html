@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Linktree - Arya Bagus Nur Mahdi</title>
+    <link rel="icon" type="stylesheet" href="style.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arya Bagus Nur Mahdi | Linktree</title>
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="profile-image-container">
+                <div class="mirrorless-camera">
+                    <div class="camera-body">
+                        <div class="camera-lens">
+                            <div class="lens-reflection"></div>
+                            <div class="lens-inner"></div>
+                        </div>
+                    </div>
+                    <div class="camera-details">......</div>
+                </div>
+            </div>
+            <h1>Arya Bagus Nur Mahdi</h1>
+            <div class="greeting" id="greeting">
+                <!-- Greeting will be inserted by JavaScript -->
+            </div>
+        </header>
+        
+        <div class="links-container">
+            <a class="btn instagram-btn" href="https://www.instagram.com/aryabnmm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+                <i class="fa fa-instagram"></i>
+                Instagram
+            </a>
+            
+            <a class="btn tiktok-btn" href="https://www.tiktok.com/@aryaxv_7j?is_from_webapp=1&sender_device=pc" target="_blank">
+                <i class="fa fa-music"></i>
+                TikTok
+            </a>
+            
+            <a class="btn community-btn" href="https://www.instagram.com/phovidx/" target="_blank">
+                <i class="fa fa-users"></i>
+                Follow my community
+            </a>
+        </div>
+        
+        <div class="footer">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/aryabnmm" target="_blank" title="Instagram"><i class="fa fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@aryaxv_7j" target="_blank" title="TikTok"><i class="fa fa-music"></i></a>
+                <a href="https://www.instagram.com/phovidx/" target="_blank" title="Community"><i class="fa fa-users"></i></a>
+            </div>
+            <p><i>Created by Aryabnmm</i></p>
+        </div>
+    </div>
+
+    <script>
+        // Dynamic greeting based on time
+        function updateGreeting() {
+            const greetingEl = document.getElementById('greeting');
+            const h = new Date().getHours();
+            let greeting = '';
+            
+            if (h >= 4 && h < 10) {
+                greeting = "Hai, Semangat Pagi! Sudah sarapan? Atau masih tergeletak dijejali berjuta harapan?";
+            } else if (h >= 10 && h < 14) {
+                greeting = "Selamat Siang, tetap semangat ketika mengusahakan senyum";
+            } else if (h >= 14 && h < 18) {
+                greeting = "Selamat sore, keindahan senja kadang mengingatkan kita pada yang lalu, tetap tegar, tetap kuat dan jangan lupa untuk pura-pura bahagia!";
+            } else if (h >= 18 && h < 23) {
+                greeting = "Selamat malam. Malam yang makin larut takkan pernah benar-benar hening bagi mereka yang dipisahkan.";
+            } else {
+                greeting = "Apa yang membuatmu begadang sampai jam segini?";
+            }
+            
+            greetingEl.textContent = greeting;
+        }
+        
+        // Initialize and update every minute
+        updateGreeting();
+        setInterval(updateGreeting, 60000);
+        
+        // Add animation to camera on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const camera = document.querySelector('.mirrorless-camera');
+            setTimeout(() => {
+                camera.style.transform = 'scale(1.05) rotateY(5deg)';
+                camera.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.3)';
+            }, 500);
+            
+            // Lens glow effect
+            const lens = document.querySelector('.camera-lens');
+            setInterval(() => {
+                lens.style.boxShadow = '0 0 20px rgba(52, 152, 219, 0.8)';
+                setTimeout(() => {
+                    lens.style.boxShadow = '0 0 15px rgba(0, 0, 0, 0.7)';
+                }, 300);
+            }, 3000);
+        });
+    </script>
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+</body>
+</html>
